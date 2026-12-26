@@ -230,6 +230,7 @@ describe("parseModelsPayload", () => {
 describe("namespaceOfModelId", () => {
   it("splits ns/rest and leaves bare ids alone", () => {
     expect(namespaceOfModelId("devin/claude-opus-4-5")).toBe("devin");
+    expect(namespaceOfModelId("devin/")).toBeNull();
     expect(namespaceOfModelId("synthetic/deepseek-v3")).toBe("synthetic");
     expect(namespaceOfModelId("claude-opus-4-5")).toBeNull();
     expect(namespaceOfModelId("/trailing")).toBeNull();
